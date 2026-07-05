@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    overflow-x:hidden;
+    color:white;
+
+    background:linear-gradient(
+    -45deg,
+    #0f172a,
+    #1d4ed8,
+    #60a5fa,
+    #dbeafe);
+
+    background-size:400% 400%;
+
+    animation:gradientMove 18s ease infinite;
+}
+
+section{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    padding:40px;
+    text-align:center;
+}
+
+h1{
+    font-size:55px;
+    margin-bottom:20px;
+}
+
+p{
+    max-width:700px;
+    line-height:1.8;
+    font-size:18px;
+    opacity:.9;
+}
+
+button{
+    margin-top:40px;
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    background:white;
+    color:#0f172a;
+    font-weight:bold;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+.card{
+
+    background:rgba(255,255,255,.06);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:20px;
+
+    padding:35px;
+
+    margin:20px;
+
+    max-width:800px;
+
+}
+
+.type{
+    border-right:3px solid white;
+    white-space:pre-wrap;
+    overflow:hidden;
+}
+
+.commit{
+
+    text-align:left;
+
+    margin:12px 0;
+
+    color:#8be9fd;
+
+}
+
+footer{
+
+padding:50px;
+
+text-align:center;
+
+opacity:.6;
+
+}
+
+.fade{
+
+opacity:0;
+
+transform:translateY(60px);
+
+transition:1s;
+
+}
+
+.fade.show{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+#flowers{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:999;
+}
+
+.flower{
+    position:absolute;
+    top:-50px;
+    width:28px;
+    animation:float 12s linear forwards;
+    opacity:.85;
+}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(-100px) translateX(0) rotate(0deg);
+        opacity:0;
+    }
+
+    10%{
+        opacity:1;
+    }
+
+    50%{
+        transform:translateY(50vh) translateX(40px) rotate(180deg);
+    }
+
+    100%{
+        transform:translateY(110vh) translateX(-40px) rotate(360deg);
+        opacity:0;
+    }
+
+}
+
+/* Scroll Animation */
+
+.reveal{
+    opacity:0;
+    transform:translateY(80px) scale(.95);
+    filter:blur(10px);
+
+    transition:
+    opacity 1s ease,
+    transform 1s ease,
+    filter 1s ease;
+}
+
+.reveal.active{
+
+    opacity:1;
+
+    transform:translateY(0) scale(1);
+
+    filter:blur(0);
+
+}
+
+@keyframes gradientMove{
+
+0%{
+
+background-position:0% 50%;
+
+}
+
+50%{
+
+background-position:100% 50%;
+
+}
+
+100%{
+
+background-position:0% 50%;
+
+}
+
+}
+
+@keyframes gradientMove{
+
+0%{
+
+background-position:0% 50%;
+
+}
+
+50%{
+
+background-position:100% 50%;
+
+}
+
+100%{
+
+background-position:0% 50%;
+
+}
+
+}
+
+body::after{
+
+content:"";
+
+position:fixed;
+
+width:900px;
+height:900px;
+
+right:-250px;
+bottom:-250px;
+
+background:
+
+radial-gradient(circle,
+rgba(173,216,230,.25),
+transparent 70%);
+
+filter:blur(80px);
+
+animation:aurora2 22s linear infinite;
+
+pointer-events:none;
+
+z-index:-2;
+
+}
+
+@keyframes aurora1{
+
+0%{
+
+transform:translate(0,0);
+
+}
+
+50%{
+
+transform:translate(120px,80px);
+
+}
+
+100%{
+
+transform:translate(0,0);
+
+}
+
+}
+
+@keyframes aurora2{
+
+0%{
+
+transform:translate(0,0);
+
+}
+
+50%{
+
+transform:translate(-120px,-80px);
+
+}
+
+100%{
+
+transform:translate(0,0);
+
+}
+
+}
+
+.mist{
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:100%;
+
+background:
+
+url("https://www.transparenttextures.com/patterns/foggy-birds.png");
+
+opacity:.08;
+
+animation:fogMove 90s linear infinite;
+
+pointer-events:none;
+
+z-index:-1;
+
+}
+
+@keyframes fogMove{
+
+0%{
+
+background-position:0 0;
+
+}
+
+100%{
+
+background-position:1200px 600px;
+
+}
+
+}
+
+.card:hover{
+
+transform:translateY(-10px);
+
+box-shadow:
+
+0 0 30px rgba(255,255,255,.2),
+
+0 0 70px rgba(173,216,230,.25),
+
+0 30px 60px rgba(0,0,0,.3);
+
+transition:.5s;
+
+}
+
+section{
+
+position:relative;
+
+z-index:2;
+
+}
+
+.card{
+
+backdrop-filter:blur(18px);
+
+background:rgba(255,255,255,.08);
+
+border:1px solid rgba(255,255,255,.15);
+
+}
+
+/* ===== PAPER FLIP EFFECT ===== */
+
+.flip{
+
+    opacity:0;
+
+    transform:
+        perspective(1200px)
+        rotateX(-70deg)
+        translateY(120px)
+        scale(.9);
+
+    transform-origin:top;
+
+    transition:
+        transform 1.2s cubic-bezier(.19,1,.22,1),
+        opacity 1s ease;
+
+}
+
+.flip.show{
+
+    opacity:1;
+
+    transform:
+        perspective(1200px)
+        rotateX(0deg)
+        translateY(0)
+        scale(1);
+
+}
+
+/* ===========================
+      SECRET ENVELOPE
+=========================== */
+
+#mailIcon{
+
+position:fixed;
+
+bottom:25px;
+
+left:25px;
+
+font-size:38px;
+
+cursor:pointer;
+
+z-index:9999;
+
+animation:mailFloat 2s ease-in-out infinite;
+
+transition:.4s;
+
+}
+
+#mailIcon:hover{
+
+transform:scale(1.2);
+
+}
+
+@keyframes mailFloat{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-10px);
+
+}
+
+}
+
+#overlay{
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:100%;
+
+background:rgba(0,0,0,.7);
+
+display:none;
+
+justify-content:center;
+
+align-items:center;
+
+backdrop-filter:blur(10px);
+
+z-index:99999;
+
+}
+
+.envelope{
+
+position:relative;
+
+width:700px;
+
+height:500px;
+
+background:#d9d9d9;
+
+border-radius:8px;
+
+overflow:hidden;
+
+perspective:1200px;
+
+}
+
+.cover{
+
+position:absolute;
+
+width:100%;
+
+height:100%;
+
+background:#cfcfcf;
+
+clip-path:polygon(0 0,100% 0,50% 60%);
+
+transform-origin:top;
+
+transition:1s;
+
+z-index:5;
+
+}
+
+.letter{
+
+position:absolute;
+
+center:10%;
+
+top:100%;
+
+width:80%;
+
+height:85%;
+
+background:#ADD8E6;
+
+border-radius:10px;
+
+padding:20px;
+
+transition:1s;
+
+overflow:auto;
+
+box-shadow:0 15px 35px rgba(0,0,0,.3);
+
+}
+
+.envelope.open .cover{
+
+transform:rotateX(180deg);
+
+}
+
+.envelope.open .letter{
+
+top:5%;
+
+}
+
+.letter h2{
+
+color:#1e3a8a;
+
+margin-bottom:15px;
+
+}
+
+.letter p{
+
+color:#444;
+
+line-height:1.7;
+
+}
+
+/* ======================
+        MOON
+====================== */
+
+.moon{
+
+position:fixed;
+
+top:40px;
+
+right:60px;
+
+width:130px;
+
+height:130px;
+
+border-radius:50%;
+
+background:radial-gradient(circle,
+#ffffff,
+#f8fbff 40%,
+#d9e7ff 100%);
+
+box-shadow:
+
+0 0 30px #ffffff,
+
+0 0 70px #9ecfff,
+
+0 0 120px #66b3ff;
+
+z-index:-3;
+
+animation:moonGlow 5s ease-in-out infinite;
+
+}
+
+@keyframes moonGlow{
+
+0%,100%{
+
+box-shadow:
+
+0 0 30px white,
+
+0 0 70px #9ecfff,
+
+0 0 120px #66b3ff;
+
+}
+
+50%{
+
+box-shadow:
+
+0 0 45px white,
+
+0 0 100px #9ecfff,
+
+0 0 170px #66b3ff;
+
+}
+
+}
+
+.moon::before{
+
+content:"";
+
+position:absolute;
+
+width:22px;
+
+height:22px;
+
+border-radius:50%;
+
+background:#dfe9f7;
+
+top:30px;
+
+left:40px;
+
+box-shadow:
+
+35px 20px #dfe9f7,
+
+-10px 50px #dfe9f7,
+
+45px 55px #dfe9f7;
+
+opacity:.6;
+
+}
+
+#constellation{
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:100%;
+
+pointer-events:none;
+
+z-index:-4;
+
+}
+
+.star{
+
+position:absolute;
+
+width:4px;
+
+height:4px;
+
+background:white;
+
+border-radius:50%;
+
+box-shadow:
+
+0 0 12px white,
+
+0 0 20px #66ccff;
+
+animation:twinkle 2s infinite alternate;
+
+}
+
+@keyframes twinkle{
+
+from{
+
+opacity:.3;
+
+transform:scale(.7);
+
+}
+
+to{
+
+opacity:1;
+
+transform:scale(1.4);
+
+}
+
+}
+
+.star::after{
+
+content:"";
+
+position:absolute;
+
+width:80px;
+
+height:1px;
+
+background:rgba(255,255,255,.15);
+
+left:5px;
+
+top:2px;
+
+transform:rotate(20deg);
+
+}
+
+.shooting{
+
+position:fixed;
+
+width:150px;
+
+height:2px;
+
+background:linear-gradient(to right,
+white,
+transparent);
+
+transform:rotate(-35deg);
+
+animation:meteor 2s linear forwards;
+
+pointer-events:none;
+
+z-index:-2;
+
+}
+
+@keyframes meteor{
+
+from{
+
+transform:
+
+translate(-200px,-200px)
+
+rotate(-35deg);
+
+opacity:1;
+
+}
+
+to{
+
+transform:
+
+translate(130vw,130vh)
+
+rotate(-35deg);
+
+opacity:0;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="moon"></div>
+
+<div id="constellation"></div>
+
+<div id="flowers"></div>
+
+<!-- MUSIC -->
+
+<audio id="music" loop>
+
+<source src="ikawlang.mp3" type="audio/mpeg">
+
+</audio>
+
+<section class="reveal">
+
+<h1>Hi, Vieee!</h1>
+
+<p>I made something for you.</p>
+
+<button onclick="start()">Begin</button>
+
+</section>
+
+<section class="reveal">
+
+<div class="card reveal">
+
+<h2>How did we get here?</h2>
+
+<br>
+
+<p>
+
+I wasn't really planning to make this.<br><br>
+
+Actually, I wasn't even planning to tell you.<br><br>
+
+But then I thought...<br><br>
+
+if I'm going to do this, I might as well do it in a way that feels like me.<br><br>
+
+So here we are.<br><br>
+
+A whole website.<br><br></p>
+
+<p id="typing" class="type"></p>
+
+</div>
+
+</section>
+
+<section class="reveal">
+
+<div class="card reveal">
+
+<h2>If you've made it this far, thank you for staying.</h2>
+
+<br>
+
+<p>
+
+I hope you've been smiling at least once while reading this.<br><br>
+
+And if not...<br><br>
+
+Well... at least now you know that someone thought you were worth every line of code.<br><br>
+
+</p>
+
+</div>
+
+</section>
+
+<section class="flip">
+
+<div class="card flip">
+
+<h2>Looking back, I'm really glad I sent you that message in April.</h2>
+
+<br>
+
+<p>
+click the envelope<br><br>
+<!-- Secret Envelope -->
+
+<div id="mailIcon">📩</div>
+
+<div id="overlay">
+
+    <div class="envelope">
+
+        <div class="cover"></div>
+
+        <div class="letter">
+
+            <h2>💌 Secret Letter</h2>
+
+            <p>
+
+            I had no idea where it would lead. Honestly, I thought it would be just like before—a quick catch-up, a few exchanged messages, and then we'd both go back to our own lives.<br><br>
+
+But it didn't.<br><br>
+
+One conversation became another.<br><br>
+
+The days kept passing, and somehow, we just... kept talking.<br><br>
+
+I never expected that message would bring us here.<br><br>
+
+And if I could go back to that day, I'd still press "Send" without hesitation.<br><br>
+
+Because if I hadn't, I would've missed the chance to get to know you again.<br><br>
+
+And that's something I'll never regret.<br><br>
+
+
+            ❤️
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</p>
+
+</div>
+
+</section>
+
+
+<section class="flip">
+
+<div class="card flip">
+
+<h2>I never thought I'd end up doing something like this.</h2>
+
+<br>
+
+<div class="commit">There was a time when expressing my feelings came naturally.</div>
+
+<div class="commit">I loved putting my thoughts into words and finding little ways to make someone feel special.</div>
+
+<div class="commit">But somewhere along the way, that part of me quietly disappeared.</div>
+
+<div class="commit">I stopped putting my feelings into words.</div>
+
+<div class="commit">I stopped expressing affection the way I used to.</div>
+
+<div class="commit">I convinced myself it just wasn't me anymore.</div>
+
+<div class="commit">Then you came back into my life.</div>
+
+<div class="commit">And without even realizing it, you brought back a version of me I thought I'd already lost.</div>
+
+<div class="commit">Then, I found my words again.</div>
+
+<div class="commit">I found myself expressing affection again.</div>
+
+<div class="commit">I found the courage to do this again.</div>
+
+<div class="commit">I guess my love language never really disappeared.</div>
+
+<div class="commit">It was simply waiting for a reason to exist again.</div>
+
+<div class="commit">So if you're wondering why I made this instead of sending a simple message...</div>
+
+<div class="commit">It's because this is how I care.</div>
+
+<div class="commit">This is how I say, "You matter to me."</div>
+
+<div class="commit">And somehow...</div>
+
+<div class="commit">You made me believe in this version of myself again.</div>
+</div>
+
+</section>
+
+<section class="flip">
+
+<div class="card flip">
+
+<h2>One Last Thing...</h2>
+
+<br>
+
+<p>
+
+More than anything, I want you to know that I appreciate you—not just for the person you are today, but for everything you've been through to become that person.<br><br>
+
+Thank you for trusting me enough to share a part of your past. I know those stories weren't easy to tell, and I don't take that kind of trust for granted. <br><br>
+
+The truth is, after hearing everything you've been through, I never looked at you differently. If anything, I understood you more. <br><br>
+
+It didn't make me think less of you. <br><br>
+
+It made me admire you even more.<br><br>
+
+I saw your strength.<br><br>
+
+I saw your growth.<br><br>
+
+I saw someone who kept moving forward despite everything life had thrown at him.<br><br>
+
+And honestly, I'm so proud of you.<br><br>
+
+I'm proud of the person you've become.<br><br>
+
+I'm proud of how far you've come.<br><br>
+
+I'm proud that, even after everything, you still chose to keep going.<br><br>
+
+Listening to your story gave me a different perspective. It helped me understand the things I once questioned, including what happened between us before.<br><br>
+
+I realized there were battles you were fighting that I couldn't fully understand back then.<br><br>
+
+And because of that, I can't bring myself to blame you for the past.<br><br>
+
+Instead, I choose understanding.<br><br>
+
+I choose compassion.<br><br>
+
+Because now I know there was so much more to your story than I ever realized.<br><br>
+
+One of my favorite things has been getting to know you—not just the version of you that everyone sees, but the real you.<br><br>
+
+The one with dreams, fears, imperfections, and stories that shaped who you are.<br><br>
+
+As long as you'll let me, I'd love to keep getting to know you.<br><br>
+
+Not because I'm looking for a perfect person.<br><br>
+
+But because I genuinely appreciate you for being exactly who you are.<br><br>
+
+And I hope you never forget this:<br><br>
+
+Your past does not define your worth.<br><br>
+
+If anything, it reminds me of how incredibly strong you've been all along.<br><br>
+
+<strong style="font-size:30px;">
+
+Thank you...<br>
+For coming back into my life.<br>
+For letting me know you again.<br>
+And for becoming someone I'll always be grateful to have met.<br>	
+
+</strong>
+
+</p>
+
+</div>
+
+</section>
+
+<footer>
+
+From: Bie🍀
+
+</footer>
+
+
+<script>
+
+const text=`I honestly don't know how I ended up making an entire website just to say something I could've easily sent in a text.
+
+Maybe a message would've been easier.
+
+But somehow...
+
+this felt more right.
+
+Maybe because some people deserve more than a few words on a screen.
+
+Maybe because...
+
+you're worth the effort.`;
+
+let i=0;
+
+function type(){
+
+if(i<text.length){
+
+document.getElementById("typing").innerHTML+=text.charAt(i);
+
+i++;
+
+setTimeout(type,35);
+
+}
+
+}
+
+function start(){
+
+document.getElementById("music").play();
+
+window.scrollTo({
+
+top:window.innerHeight,
+
+behavior:"smooth"
+
+});
+
+if(i==0) type();
+
+}
+
+const observer=new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.classList.add("show");
+
+}
+
+});
+
+});
+
+document.querySelectorAll(".fade").forEach(sec=>{
+
+observer.observe(sec);
+
+});
+
+const flowerContainer = document.getElementById("flowers");
+
+const flowers = [
+    "🌸",
+    "🌷",
+    "🌼",
+    "🌺",
+    "💮",
+    "🌻",
+    "🎵",
+    "🎶",
+    "🎼",
+    "🎧",
+    "🎤",
+    "📻",
+    "💿",
+    "🎹",
+];
+
+function createFlower(){
+
+    const flower = document.createElement("div");
+
+    flower.className = "flower";
+
+    flower.innerHTML = flowers[Math.floor(Math.random()*flowers.length)];
+
+    flower.style.left = Math.random()*100 + "vw";
+
+    flower.style.fontSize = (18 + Math.random()*20) + "px";
+
+    flower.style.animationDuration = (8 + Math.random()*5) + "s";
+
+    flowerContainer.appendChild(flower);
+
+    setTimeout(()=>{
+        flower.remove();
+    },13000);
+
+}
+
+setInterval(createFlower,500);
+
+const reveals = document.querySelectorAll(".reveal");
+
+window.addEventListener("scroll", reveal);
+
+reveal();
+
+function reveal(){
+
+    reveals.forEach(reveal=>{
+
+        const windowHeight = window.innerHeight;
+
+        const revealTop = reveal.getBoundingClientRect().top;
+
+        const revealPoint = 120;
+
+        if(revealTop < windowHeight - revealPoint){
+
+            reveal.classList.add("active");
+
+        }
+
+    });
+
+}
+
+const flips = document.querySelectorAll(".flip");
+
+const flipObserver = new IntersectionObserver(entries=>{
+
+    entries.forEach(entry=>{
+
+        if(entry.isIntersecting){
+
+            entry.target.classList.add("show");
+
+        }
+
+    });
+
+},{
+    threshold:.25
+});
+
+flips.forEach(flip=>{
+
+    flipObserver.observe(flip);
+
+});
+
+const mail=document.getElementById("mailIcon");
+
+const overlay=document.getElementById("overlay");
+
+const envelope=document.querySelector(".envelope");
+
+mail.onclick=()=>{
+
+overlay.style.display="flex";
+
+setTimeout(()=>{
+
+envelope.classList.add("open");
+
+},300);
+
+}
+
+overlay.onclick=(e)=>{
+
+if(e.target===overlay){
+
+envelope.classList.remove("open");
+
+setTimeout(()=>{
+
+overlay.style.display="none";
+
+},700);
+
+}
+
+}
+
+const constellation=document.getElementById("constellation");
+
+for(let i=0;i<18;i++){
+
+const star=document.createElement("div");
+
+star.className="star";
+
+star.style.left=Math.random()*100+"vw";
+
+star.style.top=Math.random()*100+"vh";
+
+constellation.appendChild(star);
+
+}
+
+function meteor(){
+
+const m=document.createElement("div");
+
+m.className="shooting";
+
+m.style.left=Math.random()*70+"vw";
+
+m.style.top=Math.random()*20+"vh";
+
+document.body.appendChild(m);
+
+setTimeout(()=>{
+
+m.remove();
+
+},2000);
+
+}
+
+setInterval(meteor,9000);
+
+</script>
+
+</body>
+</html>
